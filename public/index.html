@@ -3,277 +3,458 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UNIFIED MEMORY — Shared Long-Term Memory for Every AI Agent</title>
+  <title>UNIFIED MEMORY — AI Memory Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
-  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-  <!-- Top Navigation -->
-  <header class="topbar">
-    <nav class="topbar-inner" aria-label="Primary">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter">
-            <rect x="3" y="3" width="7" height="7"></rect>
-            <rect x="14" y="3" width="7" height="7"></rect>
-            <rect x="8.5" y="14" width="7" height="7"></rect>
-            <path d="M10 6.5h4M6.5 10v2l5.5 2M17.5 10v2L12 14"></path>
-          </svg>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-brand">
+        <button class="brand-btn" data-nav="home" type="button">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.8">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="8.5" y="14" width="7" height="7"></rect>
+              <path d="M10 6.5h4M6.5 10v2l5.5 2M17.5 10v2L12 14"></path>
+            </svg>
+          </span>
+          <span>Unified Memory</span>
+        </button>
+      </div>
+
+      <div class="workspace-pill">
+        <span style="display:flex;align-items:center;gap:8px">
+          <span class="avatar">DU</span>
+          <span>demo-user</span>
         </span>
-        <span>Unified Memory</span>
-      </a>
-
-      <div class="nav-links">
-        <a class="nav-link" href="#workspace">3-Column Demo</a>
-        <a class="nav-link" href="#council">Council Judge</a>
-        <a class="nav-link" href="#connect">Connect Any Agent</a>
-        <button class="btn btn-sm" id="navSampleBtn" type="button">▶ Try Sample Flow</button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero" id="top">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-eyebrow">
-          <span class="sticker sticker-green js-wiggle" id="healthBadge">● CLOUDFLARE LIVE</span>
-          <span class="sticker sticker-pink">LLAMA 3.3 70B + VECTORIZE + D1</span>
-        </div>
-        <h1 class="hero-title" id="heroTitle">
-          <span class="word">TELL</span>
-          <span class="word">AGENT&nbsp;1.</span><br />
-          <span class="word"><span class="hero-highlight">AGENT&nbsp;2</span></span>
-          <span class="word">ALREADY</span>
-          <span class="word">KNOWS.</span>
-        </h1>
-        <p class="hero-sub">
-          One shared long-term memory vault for every AI agent. Facts are extracted, contradiction-checked, stored in D1, and semantically indexed in Vectorize — live across every agent.
-        </p>
+        <span class="tag tag-agent" id="sideHealthTag">LIVE</span>
       </div>
 
-      <div class="hero-actions">
-        <div class="hero-cta-row">
-          <button class="btn" id="sampleFlowBtn" type="button">▶ Try Sample Flow</button>
-          <a class="btn btn-pink" href="#council" style="text-decoration:none">⚡ Ask Council</a>
-          <a class="btn btn-paper" href="#connect" style="text-decoration:none">&lt;/&gt; Curl API</a>
-        </div>
-        <div class="stats-row">
-          <div class="stat-box is-yellow">
-            <div class="stat-num" id="statMemories">0</div>
-            <div class="stat-label">Vault Facts</div>
-          </div>
-          <div class="stat-box is-green">
-            <div class="stat-num" id="statRecalls">0</div>
-            <div class="stat-label">Recalls Hit</div>
-          </div>
-          <div class="stat-box is-pink">
-            <div class="stat-num">768d</div>
-            <div class="stat-label">BGE Vectors</div>
-          </div>
+      <div class="nav-group">
+        <button class="nav-item is-active" data-nav="home" type="button">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+            <span>Home</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Agents</div>
+        <button class="nav-item" data-nav="playground" type="button">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Playground</span>
+          </span>
+          <span class="nav-count">3-COL</span>
+        </button>
+        <button class="nav-item" data-nav="council" type="button">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Council Judge</span>
+          </span>
+          <span class="nav-count">3+1</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Memory</div>
+        <button class="nav-item" data-nav="memories" type="button">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
+            <span>Memories</span>
+          </span>
+          <span class="nav-count" id="navMemCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="graph" type="button">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M10.5 7.5 6.5 16.5M13.5 7.5l4 9"/></svg>
+            <span>Graph</span>
+          </span>
+          <span class="nav-count">LIVE</span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Build</div>
+        <button class="nav-item" data-nav="api" type="button">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>API &amp; Connect</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          Cloudflare Workers AI
+          <small>Llama 3.3 70B · BGE 768d · D1 · Vectorize</small>
         </div>
       </div>
-    </div>
-  </section>
+    </aside>
 
-  <!-- Marquee Ticker -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack">
-      <span>★ TELL AGENT 1 → AGENT 2 ALREADY KNOWS</span>
-      <span>★ CLOUDFLARE WORKERS AI + D1 + VECTORIZE</span>
-      <span>★ CONTRADICTION-AWARE UPDATES (KOLKATA → PUNE)</span>
-      <span>★ MULTI-AGENT COUNCIL + JSON-MODE JUDGE</span>
-      <span>★ PLUG IN ANY EXTERNAL AGENT VIA REST</span>
-      <span>★ TELL AGENT 1 → AGENT 2 ALREADY KNOWS</span>
-      <span>★ CLOUDFLARE WORKERS AI + D1 + VECTORIZE</span>
-      <span>★ CONTRADICTION-AWARE UPDATES (KOLKATA → PUNE)</span>
-      <span>★ MULTI-AGENT COUNCIL + JSON-MODE JUDGE</span>
-      <span>★ PLUG IN ANY EXTERNAL AGENT VIA REST</span>
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main-col">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-sm btn-paper menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+          <div class="page-crumb" id="pageCrumb">Home</div>
+        </div>
+
+        <div class="topbar-right">
+          <input class="input top-search" id="globalSearch" type="search" placeholder="Search memories..." aria-label="Search memories" />
+          <button class="btn btn-sm" id="topSampleBtn" type="button">▶ Sample Flow</button>
+          <button class="btn btn-sm btn-green" data-nav="memories" type="button">+ Memory</button>
+        </div>
+      </header>
+
+      <!-- Views -->
+      <main class="view-wrap">
+        <!-- ==================== 1. HOME ==================== -->
+        <section class="view is-active" id="view-home">
+          <div class="view-head">
+            <div>
+              <h1 class="view-title" id="greetingTitle">Good afternoon</h1>
+              <p class="view-sub">One shared long-term memory vault across every AI agent.</p>
+            </div>
+            <span class="sticker sticker-green">● CLOUDFLARE EDGE LIVE</span>
+          </div>
+
+          <div class="banner-card">
+            <div>
+              <h2>Tell Agent 1 a fact → Agent 2 already knows it.</h2>
+              <p>Run the automated 3-step judge demo (intro → Kolkata-to-Pune update → cross-agent recall).</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-paper" id="homeSampleBtn" type="button">▶ Try Sample Flow</button>
+              <button class="btn btn-blue" data-nav="graph" type="button">Open Memory Graph →</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card is-yellow">
+              <div class="kpi-label">Vault Memories</div>
+              <div class="kpi-val" id="kpiMemories">0</div>
+              <div class="kpi-sub">stored in Cloudflare D1</div>
+            </div>
+            <div class="kpi-card is-blue">
+              <div class="kpi-label">Recalls Hit</div>
+              <div class="kpi-val" id="kpiRecalls">0</div>
+              <div class="kpi-sub">semantic Vectorize matches</div>
+            </div>
+            <div class="kpi-card is-green">
+              <div class="kpi-label">Connected Agents</div>
+              <div class="kpi-val" id="kpiAgents">2</div>
+              <div class="kpi-sub">Agent 1, Agent 2, Council</div>
+            </div>
+            <div class="kpi-card is-pink">
+              <div class="kpi-label">Avg Response</div>
+              <div class="kpi-val" id="kpiLatency">—</div>
+              <div class="kpi-sub">Llama 3.3 70B + BGE 768d</div>
+            </div>
+          </div>
+
+          <div class="home-split">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <strong>Recent Memories</strong>
+                <button class="btn btn-sm btn-paper" data-nav="memories" type="button">View all →</button>
+              </div>
+              <div id="homeRecentList" style="display:flex;flex-direction:column;gap:8px">
+                <div class="empty-box">Loading memories...</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <strong>Jump Into Workspace</strong>
+                <span class="tag tag-cat">ALL MODULES</span>
+              </div>
+              <div class="quick-links">
+                <button class="action-tile" data-nav="playground" type="button">
+                  <span class="sticker">3-COLUMN</span>
+                  <strong>Agent Playground</strong>
+                  <span>Chat with Agent 1 &amp; Agent 2 beside the live vault.</span>
+                </button>
+                <button class="action-tile" data-nav="graph" type="button">
+                  <span class="sticker sticker-green">INTERACTIVE</span>
+                  <strong>Memory Graph</strong>
+                  <span>Explore facts, categories &amp; agents as draggable nodes.</span>
+                </button>
+                <button class="action-tile" data-nav="council" type="button">
+                  <span class="sticker sticker-pink">BEST-OF-3</span>
+                  <strong>Council Judge</strong>
+                  <span>Architect, Pragmatist &amp; Critic judged in parallel.</span>
+                </button>
+                <button class="action-tile" data-nav="api" type="button">
+                  <span class="sticker sticker-blue">REST API</span>
+                  <strong>Connect Any Agent</strong>
+                  <span>Copy curl commands for any external bot or CLI.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. PLAYGROUND (3-COL) ==================== -->
+        <section class="view" id="view-playground">
+          <div class="view-head">
+            <div>
+              <h1 class="view-title">Agent Playground</h1>
+              <p class="view-sub">Agent 1 and Agent 2 have separate chat histories — but share one live Memory Vault.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="playSampleBtn" type="button">▶ Try Sample Flow</button>
+              <button class="btn btn-green" data-nav="graph" type="button">View in Graph →</button>
+            </div>
+          </div>
+
+          <div class="workspace-3col">
+            <!-- Agent 1 -->
+            <article class="window">
+              <div class="window-bar is-yellow">
+                <div class="window-title">
+                  <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+                  <span>Agent 1</span>
+                </div>
+                <span class="tag">CHAT</span>
+              </div>
+              <div class="window-body">
+                <div class="quick-prompts">
+                  <button class="prompt-pill" data-agent="agent1" data-msg="Hi! I'm Rajat, I'm vegetarian and I live in Kolkata.">+ Intro</button>
+                  <button class="prompt-pill" data-agent="agent1" data-msg="Actually, I just moved to Pune last week!">↻ Moved Pune</button>
+                  <button class="prompt-pill" data-agent="agent1" data-msg="I started eating fish again, so I'm not vegetarian anymore.">↻ Eat fish</button>
+                </div>
+                <div class="chat-log" id="chat-agent1" aria-live="polite">
+                  <div class="empty-box">Tell <strong>Agent 1</strong> something about yourself.</div>
+                </div>
+              </div>
+              <form class="chat-form" id="form-agent1">
+                <input class="input" id="input-agent1" type="text" placeholder="Message Agent 1..." autocomplete="off" required />
+                <button class="btn btn-sm" type="submit" id="send-agent1">Send</button>
+              </form>
+            </article>
+
+            <!-- Live Vault -->
+            <article class="window">
+              <div class="window-bar is-green">
+                <div class="window-title">
+                  <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+                  <span>Live Vault</span>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <span class="tag" id="playVaultCount">0 FACTS</span>
+                  <button class="btn btn-sm btn-paper" id="playRefreshBtn" type="button" title="Refresh">↻</button>
+                </div>
+              </div>
+              <div class="window-body">
+                <div class="vault-scroll" id="playVaultList" aria-live="polite">
+                  <div class="empty-box">Loading vault...</div>
+                </div>
+              </div>
+              <form class="chat-form" id="playAddForm">
+                <input class="input" id="playAddInput" type="text" placeholder="Add fact manually..." autocomplete="off" required />
+                <button class="btn btn-sm btn-green" type="submit" id="playAddBtn">+ Add</button>
+              </form>
+            </article>
+
+            <!-- Agent 2 -->
+            <article class="window">
+              <div class="window-bar is-blue">
+                <div class="window-title">
+                  <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+                  <span>Agent 2</span>
+                </div>
+                <span class="tag">SHARED RECALL</span>
+              </div>
+              <div class="window-body">
+                <div class="quick-prompts">
+                  <button class="prompt-pill" data-agent="agent2" data-msg="What should I eat for dinner tonight?">? Dinner</button>
+                  <button class="prompt-pill" data-agent="agent2" data-msg="Where do I live right now?">? Location</button>
+                  <button class="prompt-pill" data-agent="agent2" data-msg="What do you know about me?">? Recall all</button>
+                </div>
+                <div class="chat-log" id="chat-agent2" aria-live="polite">
+                  <div class="empty-box">Ask <strong>Agent 2</strong> — it already knows what Agent 1 learned.</div>
+                </div>
+              </div>
+              <form class="chat-form" id="form-agent2">
+                <input class="input" id="input-agent2" type="text" placeholder="Ask Agent 2..." autocomplete="off" required />
+                <button class="btn btn-sm btn-blue" type="submit" id="send-agent2">Send</button>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 3. COUNCIL ==================== -->
+        <section class="view" id="view-council">
+          <div class="view-head">
+            <div>
+              <h1 class="view-title">Multi-Agent Council</h1>
+              <p class="view-sub">Parallel Workers AI fan-out (Architect, Pragmatist, Critic) + JSON-Mode Judge.</p>
+            </div>
+            <span class="sticker sticker-pink">POST /API/COUNCIL</span>
+          </div>
+
+          <article class="window">
+            <div class="window-bar is-pink">
+              <div class="window-title">
+                <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+                <span>Council Deliberation</span>
+              </div>
+              <span class="tag">3 AGENTS + 1 JUDGE</span>
+            </div>
+            <div class="window-body">
+              <form class="council-form" id="councilForm">
+                <input class="input" id="councilInput" type="text" placeholder="Ask the council (e.g. Plan my weekend dinner & hangout based on what you know about me)..." required />
+                <button class="btn btn-pink" type="submit" id="councilBtn">⚡ Convene Council</button>
+              </form>
+              <div id="councilOutput" aria-live="polite">
+                <div class="empty-box">Ask a question above to run 3 agents in parallel using your Memory Vault and see the Judge's pick.</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== 4. MEMORIES ==================== -->
+        <section class="view" id="view-memories">
+          <div class="view-head">
+            <div>
+              <h1 class="view-title">Memory Vault</h1>
+              <p class="view-sub">Search, add, edit, and delete facts stored in D1 and indexed in Vectorize.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-paper" id="memRefreshBtn" type="button">↻ Refresh</button>
+              <button class="btn btn-sm btn-red" id="memClearBtn" type="button">Clear All</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <form id="memAddForm" style="display:flex;gap:10px;flex-wrap:wrap">
+              <input class="input" id="memAddInput" style="flex:1 1 280px" type="text" placeholder="Add a new memory fact (e.g. User prefers dark roast coffee)..." required />
+              <select class="input" id="memAddCat" style="width:160px">
+                <option value="general">general</option>
+                <option value="identity">identity</option>
+                <option value="preference">preference</option>
+                <option value="location">location</option>
+                <option value="work">work</option>
+                <option value="relationship">relationship</option>
+                <option value="goal">goal</option>
+              </select>
+              <button class="btn btn-green" type="submit" id="memAddBtn">+ Add Fact</button>
+            </form>
+          </div>
+
+          <div class="filter-bar" id="memFilters">
+            <input class="input" id="memSearchInput" style="max-width:260px" type="search" placeholder="Filter by text or agent..." />
+            <div id="memCatChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+          </div>
+
+          <div class="memories-grid" id="memoriesGrid" aria-live="polite">
+            <div class="empty-box">Loading memories...</div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. MEMORY GRAPH ==================== -->
+        <section class="view" id="view-graph">
+          <div class="view-head">
+            <div>
+              <h1 class="view-title">Memory Graph</h1>
+              <p class="view-sub">Interactive knowledge graph linking User → Categories → Facts &amp; Source Agents. Drag or click any node.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select class="input" id="graphFilterAgent" style="width:160px" aria-label="Filter graph by agent">
+                <option value="all">All Agents</option>
+              </select>
+              <button class="btn btn-sm btn-paper" id="graphResetBtn" type="button">Reset Layout</button>
+              <button class="btn btn-sm btn-green" id="graphRefreshBtn" type="button">↻ Sync</button>
+            </div>
+          </div>
+
+          <div class="graph-layout">
+            <article class="window">
+              <div class="graph-toolbar">
+                <div class="graph-legend">
+                  <span><span class="legend-dot" style="background:var(--yellow)"></span>User</span>
+                  <span><span class="legend-dot" style="background:var(--green)"></span>Category</span>
+                  <span><span class="legend-dot" style="background:var(--paper)"></span>Memory Fact</span>
+                  <span><span class="legend-dot" style="background:var(--blue)"></span>Recalled</span>
+                </div>
+                <span class="tag" id="graphStatsTag">0 NODES · 0 EDGES</span>
+              </div>
+              <div class="graph-stage" id="graphStage">
+                <svg class="graph-svg" id="graphSvg" viewBox="0 0 820 540" role="img" aria-label="Interactive Memory Graph"></svg>
+              </div>
+            </article>
+
+            <aside class="card graph-inspector" id="graphInspector">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>Node Inspector</strong>
+                <span class="tag tag-cat">CLICK NODE</span>
+              </div>
+              <div class="empty-box" style="margin:0">
+                Click any node in the graph to inspect its fact, category, source agent, or edit/delete it live.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== 6. API & CONNECT ==================== -->
+        <section class="view" id="view-api">
+          <div class="view-head">
+            <div>
+              <h1 class="view-title">API &amp; Connect Any Agent</h1>
+              <p class="view-sub">Plug any external bot, CLI, or agent framework into this shared vault with plain HTTP.</p>
+            </div>
+            <button class="btn btn-sm" id="copyCurlBtn" type="button">Copy All Curl</button>
+          </div>
+
+          <div class="api-grid">
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong>1. Chat &amp; Auto-Extract</strong>
+                <span class="tag tag-cat">POST /API/CHAT</span>
+              </div>
+              <pre class="code-block" id="curlChat"></pre>
+            </article>
+
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong>2. Semantic Search</strong>
+                <span class="tag tag-agent">GET /API/MEMORIES/SEARCH</span>
+              </div>
+              <pre class="code-block" id="curlSearch"></pre>
+            </article>
+
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong>3. Multi-Agent Council</strong>
+                <span class="tag" style="background:var(--pink)">POST /API/COUNCIL</span>
+              </div>
+              <pre class="code-block" id="curlCouncil"></pre>
+            </article>
+
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong>4. Direct Vault CRUD</strong>
+                <span class="tag tag-blue">GET / POST / PUT / DELETE</span>
+              </div>
+              <pre class="code-block" id="curlCrud"></pre>
+            </article>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
-
-  <!-- Main Content -->
-  <main class="container">
-    <!-- 3-Column Live Demo -->
-    <section id="workspace" aria-label="Shared memory 3-column workspace">
-      <div class="workspace">
-        <!-- Column 1: Agent 1 -->
-        <article class="window js-reveal">
-          <div class="window-bar is-yellow">
-            <div class="window-title">
-              <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
-              <span>Agent 1 — Chat</span>
-            </div>
-            <span class="tag">WRITER / READER</span>
-          </div>
-
-          <div class="window-body">
-            <div class="quick-prompts" aria-label="Agent 1 quick prompts">
-              <button class="prompt-pill" data-agent="agent1" data-msg="Hi! I'm Rajat, I'm vegetarian and I live in Kolkata.">+ Intro (Kolkata)</button>
-              <button class="prompt-pill" data-agent="agent1" data-msg="Actually, I just moved to Pune last week!">↻ Moved to Pune</button>
-              <button class="prompt-pill" data-agent="agent1" data-msg="I started eating fish again, so I'm not vegetarian anymore.">↻ Eat fish now</button>
-            </div>
-
-            <div class="chat-log" id="chat-agent1" aria-live="polite">
-              <div class="chat-empty">
-                Tell <strong>Agent 1</strong> something about yourself.<br />
-                Watch it land in the Memory Vault → then ask <strong>Agent 2</strong>!
-              </div>
-            </div>
-          </div>
-
-          <form class="chat-form" id="form-agent1" data-agent="agent1">
-            <input class="input" id="input-agent1" type="text" placeholder="Tell Agent 1 a fact..." autocomplete="off" required />
-            <button class="btn btn-sm" type="submit" id="send-agent1">Send</button>
-          </form>
-        </article>
-
-        <!-- Column 2: Live Memory Vault -->
-        <article class="window js-reveal">
-          <div class="window-bar is-green">
-            <div class="window-title">
-              <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
-              <span>Live Memory Vault</span>
-            </div>
-            <div style="display:flex;gap:6px;align-items:center">
-              <span class="tag" id="vaultCountTag">0 FACTS</span>
-              <button class="btn btn-sm btn-paper" id="refreshVaultBtn" type="button" title="Refresh vault">↻</button>
-            </div>
-          </div>
-
-          <div class="window-body">
-            <div class="vault-controls">
-              <input class="input" id="vaultSearchInput" type="search" placeholder="Filter memories..." aria-label="Filter memories" />
-              <button class="btn btn-sm btn-red" id="clearVaultBtn" type="button" title="Clear demo memories">Clear</button>
-            </div>
-
-            <div class="vault-list" id="vaultList" aria-live="polite">
-              <div class="chat-empty">Loading vault from Cloudflare D1...</div>
-            </div>
-          </div>
-
-          <form class="chat-form" id="addMemoryForm">
-            <input class="input" id="addMemoryInput" type="text" placeholder="Add a fact manually (e.g. User loves espresso)..." autocomplete="off" required />
-            <button class="btn btn-sm btn-green" type="submit" id="addMemoryBtn">+ Add</button>
-          </form>
-        </article>
-
-        <!-- Column 3: Agent 2 -->
-        <article class="window js-reveal">
-          <div class="window-bar is-blue">
-            <div class="window-title">
-              <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
-              <span>Agent 2 — Chat</span>
-            </div>
-            <span class="tag">SHARED RECALL</span>
-          </div>
-
-          <div class="window-body">
-            <div class="quick-prompts" aria-label="Agent 2 quick prompts">
-              <button class="prompt-pill" data-agent="agent2" data-msg="What should I eat for dinner tonight?">? Dinner idea</button>
-              <button class="prompt-pill" data-agent="agent2" data-msg="Where do I live right now?">? Where do I live</button>
-              <button class="prompt-pill" data-agent="agent2" data-msg="What do you know about me?">? What do you know</button>
-            </div>
-
-            <div class="chat-log" id="chat-agent2" aria-live="polite">
-              <div class="chat-empty">
-                <strong>Agent 2</strong> has zero chat history with you —<br />
-                yet it already remembers everything <strong>Agent 1</strong> learned!
-              </div>
-            </div>
-          </div>
-
-          <form class="chat-form" id="form-agent2" data-agent="agent2">
-            <input class="input" id="input-agent2" type="text" placeholder="Ask Agent 2 anything..." autocomplete="off" required />
-            <button class="btn btn-sm btn-blue" type="submit" id="send-agent2">Send</button>
-          </form>
-        </article>
-      </div>
-    </section>
-
-    <!-- Multi-Agent Council Section -->
-    <section class="section" id="council">
-      <div class="section-head">
-        <div>
-          <span class="sticker sticker-pink">NEW · PARALLEL WORKERS AI</span>
-          <h2 class="section-title" style="margin-top:8px">Multi-Agent Council + Judge</h2>
-          <p class="section-sub">
-            Fans out one question to <strong>Architect</strong>, <strong>Pragmatist</strong>, and <strong>Critic</strong> in parallel using your shared Memory Vault — then a JSON-Mode Judge picks the winner.
-          </p>
-        </div>
-      </div>
-
-      <article class="window js-scroll-card">
-        <div class="window-bar is-pink">
-          <div class="window-title">
-            <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
-            <span>POST /api/council</span>
-          </div>
-          <span class="tag">3 AGENTS + 1 JUDGE</span>
-        </div>
-
-        <div class="window-body">
-          <form class="council-form" id="councilForm">
-            <input class="input" id="councilInput" type="text" placeholder="Ask the council (e.g. Plan my weekend dinner & hangout based on what you know about me)..." required />
-            <button class="btn btn-pink" type="submit" id="councilBtn">⚡ Convene Council</button>
-          </form>
-
-          <div id="councilOutput" aria-live="polite">
-            <div class="chat-empty">
-              Ask a question above to watch 3 agents deliberate in parallel with your shared vault and get judged live.
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- Connect Any Agent Section -->
-    <section class="section" id="connect">
-      <div class="section-head">
-        <div>
-          <span class="sticker sticker-blue">OPEN REST API</span>
-          <h2 class="section-title" style="margin-top:8px">Connect Any External Agent</h2>
-          <p class="section-sub">
-            Zero SDK lock-in. Any bot, CLI, or agent framework can read and write the exact same memory vault with plain HTTP.
-          </p>
-        </div>
-        <button class="btn btn-sm" id="copyCurlBtn" type="button">Copy All Curl</button>
-      </div>
-
-      <div class="connect-grid">
-        <article class="card js-scroll-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
-            <strong>1. Chat &amp; Auto-Learn (`POST /api/chat`)</strong>
-            <span class="tag tag-cat">AUTO-EXTRACT</span>
-          </div>
-          <pre class="code-block" id="curlChat"></pre>
-        </article>
-
-        <article class="card js-scroll-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
-            <strong>2. Semantic Recall (`GET /api/memories/search`)</strong>
-            <span class="tag tag-agent">VECTORIZE</span>
-          </div>
-          <pre class="code-block" id="curlSearch"></pre>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">UNIFIED MEMORY</div>
-      <div class="footer-stack">BUILT ON CLOUDFLARE WORKERS · WORKERS AI · D1 · VECTORIZE · STATIC ASSETS</div>
-    </div>
-  </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
