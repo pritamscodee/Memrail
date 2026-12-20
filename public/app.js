@@ -1,4 +1,17 @@
 (() => {
+  function getUserId() {
+    const key = "um_user_id";
+    let id = localStorage.getItem(key);
+    if (!id) {
+      const rand = (window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2)).slice(0, 8);
+      id = `user-${rand}`;
+      localStorage.setItem(key, id);
+    }
+    return id;
+  }
+
+  const USER_ID = getUserId();
+
   const state = {
     view: "home",
     memories: [],
@@ -115,7 +128,7 @@
 
   async function loadVault() {
     try {
-      const { memories = [] } = await api("GET", "/api/memories");
+      const { memories = [] } = await api("GET", `/api/memories?user_id=${encodeURIComponent(USER_ID)}`);
       state.memories = memories;
       syncAllViews();
     } catch (err) {
@@ -308,7 +321,12 @@
   });
 
   async function addManualMemory(fact, category = "general") {
-    const { memory } = await api("POST", "/api/memories", { fact, category, source_agent: "manual" });
+    const { memory } = await api("POST", "/api/memories", {
+      fact,
+      category,
+      source_agent: "manual",
+      user_id: USER_ID,
+    });
     state.freshIds = new Set(memory ? [memory.id] : []);
     state.recalledIds = new Set();
     await loadVault();
@@ -405,6 +423,7 @@
       const data = await api("POST", "/api/chat", {
         agent,
         message: text,
+        user_id: USER_ID,
         history: state.history[agent].slice(-6),
       });
       const ms = Math.round(performance.now() - t0);
@@ -499,7 +518,7 @@
     out.innerHTML = `<div class="empty-box"><span class="typing">RUNNING ARCHITECT + PRAGMATIST + CRITIC + JUDGE...</span></div>`;
     const t0 = performance.now();
     try {
-      const data = await api("POST", "/api/council", { message });
+      const data = await api("POST", "/api/council", { message, user_id: USER_ID });
       const ms = Math.round(performance.now() - t0);
       state.latencies.push(ms);
       const best = data.best;
@@ -572,7 +591,7 @@
         ? state.memories
         : state.memories.filter((m) => (m.source_agent || "api") === state.graph.filterAgent);
 
-    const nodes = [{ id: "user", type: "user", label: "demo-user", x: cx, y: cy, r: 34, fill: "#FFD93D" }];
+    const nodes = [{ id: "user", type: "user", label: USER_ID, x: cx, y: cy, r: 34, fill: "#FFD93D" }];
     const edges = [];
 
     const byCat = new Map();
@@ -781,7 +800,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center">
         <strong>Root User Node</strong><span class="tag tag-cat">VAULT</span>
       </div>
-      <div style="font-weight:800;font-size:1.1rem">demo-user</div>
+      <div style="font-weight:800;font-size:1.1rem">${esc(USER_ID)}</div>
       <div class="inspector-kv"><span>Total Memories</span><strong>${state.memories.length}</strong></div>`;
   }
 
@@ -793,51 +812,51 @@
       {
         title: "Chat & Auto-Learn",
         sub: "POST /api/chat",
-        code: `curl -X POST ${origin}/api/chat -H "content-type: application/json" -d '{"agent":"my-agent","message":"I am vegetarian and live in Pune"}'`,
+        code: `curl -X POST ${origin}/api/chat -H "content-type: application/json" -d '{"user_id":"${USER_ID}","agent":"my-agent","message":"I am vegetarian and live in Pune"}'`,
       },
       {
         title: "Recall in Any Agent",
         sub: "GET /api/memories/search",
-        code: `curl "${origin}/api/memories/search?q=what+should+I+eat"`,
+        code: `curl "${origin}/api/memories/search?user_id=${USER_ID}&q=what+should+I+eat"`,
       },
       {
         title: "Ask the Council",
         sub: "POST /api/council",
-        code: `curl -X POST ${origin}/api/council -H "content-type: application/json" -d '{"message":"What should I cook for dinner?"}'`,
+        code: `curl -X POST ${origin}/api/council -H "content-type: application/json" -d '{"user_id":"${USER_ID}","message":"What should I cook for dinner?"}'`,
       },
     ],
     js: [
       {
         title: "Chat & Auto-Learn",
         sub: "POST /api/chat",
-        code: `await fetch("${origin}/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ agent: "my-agent", message: "I live in Pune" }) }).then(r => r.json())`,
+        code: `await fetch("${origin}/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ user_id: "${USER_ID}", agent: "my-agent", message: "I live in Pune" }) }).then(r => r.json())`,
       },
       {
         title: "Recall in Any Agent",
         sub: "GET /api/memories/search",
-        code: `await fetch("${origin}/api/memories/search?q=where+do+I+live").then(r => r.json())`,
+        code: `await fetch("${origin}/api/memories/search?user_id=${USER_ID}&q=where+do+I+live").then(r => r.json())`,
       },
       {
         title: "Ask the Council",
         sub: "POST /api/council",
-        code: `await fetch("${origin}/api/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: "Plan my dinner" }) }).then(r => r.json())`,
+        code: `await fetch("${origin}/api/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ user_id: "${USER_ID}", message: "Plan my dinner" }) }).then(r => r.json())`,
       },
     ],
     py: [
       {
         title: "Chat & Auto-Learn",
         sub: "POST /api/chat",
-        code: `requests.post("${origin}/api/chat", json={"agent": "my-agent", "message": "I live in Pune"}).json()`,
+        code: `requests.post("${origin}/api/chat", json={"user_id": "${USER_ID}", "agent": "my-agent", "message": "I live in Pune"}).json()`,
       },
       {
         title: "Recall in Any Agent",
         sub: "GET /api/memories/search",
-        code: `requests.get("${origin}/api/memories/search", params={"q": "where do I live"}).json()`,
+        code: `requests.get("${origin}/api/memories/search", params={"user_id": "${USER_ID}", "q": "where do I live"}).json()`,
       },
       {
         title: "Ask the Council",
         sub: "POST /api/council",
-        code: `requests.post("${origin}/api/council", json={"message": "Plan my dinner"}).json()`,
+        code: `requests.post("${origin}/api/council", json={"user_id": "${USER_ID}", "message": "Plan my dinner"}).json()`,
       },
     ],
   };
@@ -885,6 +904,8 @@
     }
   });
 
+  $("sideUserLabel").textContent = USER_ID;
+  $("sideAvatar").textContent = USER_ID.slice(-2).toUpperCase();
   $("connectEndpoint").textContent = `● LIVE: ${origin}`;
   renderConnectSteps("curl");
 
