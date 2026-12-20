@@ -888,9 +888,9 @@
   $("connectEndpoint").textContent = `● LIVE: ${origin}`;
   renderConnectSteps("curl");
 
-  // Greeting by hour
+  // Greeting by hour (neutral for any visitor)
   const hr = new Date().getHours();
-  $("greetingTitle").textContent = hr < 12 ? "Good morning, Rajat" : hr < 18 ? "Good afternoon, Rajat" : "Good evening, Rajat";
+  $("greetingTitle").textContent = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
 
   api("GET", "/api/health")
     .then(() => { $("sideHealthTag").textContent = "LIVE"; })
