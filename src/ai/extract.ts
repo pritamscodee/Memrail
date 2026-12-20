@@ -53,7 +53,7 @@ WHAT TO SKIP (return {"facts": []})
 - Hypotheticals, jokes and things said about other people that are not about the user's life.
 
 EXISTING MEMORIES are numbered. Compare against them:
-- If the message CHANGES or CONTRADICTS a memory (moved city, changed job, no longer vegetarian), output action "update" with "replaces_id" set to that memory's number, and write the NEW fact.
+- If the message CHANGES, UPDATES, or CONTRADICTS a memory (moved city, changed job, changed tastes/diet), output action "update" with "replaces_id" set to that memory's number, and write ONE clear temporal fact that keeps both the new state and the old state: "User currently <new> (previously <old>)".
 - If a memory already says the same thing, do NOT output it.
 - Otherwise use action "new" and omit replaces_id.
 
@@ -69,12 +69,17 @@ EXISTING MEMORIES:
 [1] User's name is Priya
 [2] User lives in Bangalore
 USER MESSAGE: Big news, I relocated to Mumbai last month!
-{"facts":[{"fact":"User lives in Mumbai","category":"location","action":"update","replaces_id":2}]}
+{"facts":[{"fact":"User currently lives in Mumbai (previously lived in Bangalore)","category":"location","action":"update","replaces_id":2}]}
+
+EXISTING MEMORIES:
+[1] User likes ice cream and chocolate
+USER MESSAGE: I liked ice cream and chocolate, but now I am fond of dark chocolate and pizza.
+{"facts":[{"fact":"User currently likes dark chocolate and pizza (previously liked ice cream and chocolate)","category":"preference","action":"update","replaces_id":1}]}
 
 EXISTING MEMORIES:
 [1] User is vegan
 USER MESSAGE: I gave up being vegan, I eat chicken now.
-{"facts":[{"fact":"User is no longer vegan and eats chicken","category":"preference","action":"update","replaces_id":1}]}
+{"facts":[{"fact":"User currently eats chicken and is no longer vegan (previously was vegan)","category":"preference","action":"update","replaces_id":1}]}
 
 EXISTING MEMORIES:
 [1] User lives in Mumbai

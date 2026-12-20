@@ -26,6 +26,7 @@ ${memoryBlock}
 
 Rules:
 - If a memory is relevant to the message, use it naturally. When it was learned by a different agent, say so briefly, e.g. "Agent 1 mentioned you're vegetarian, so...". Speak to the user as "you".
+- If a memory contains both current and previous states (e.g. "currently X (previously Y)"), clearly distinguish what is current vs. what they previously liked/lived, prioritizing the current state and mentioning the previous one when helpful or asked.
 - Ignore memories that are not relevant to the message.
 - Never invent facts about the user that are not listed above. If you need something you don't know, say you don't know it yet and ask.
 - If the user just shared something about themselves, acknowledge it warmly; it will be saved to the shared memory automatically.
