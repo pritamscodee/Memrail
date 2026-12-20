@@ -2,7 +2,7 @@
 
 One shared long-term memory for every AI agent. Tell Agent 1 a fact, and Agent 2 already knows it.
 
-**Live demo:** https://unified-memory.<YOUR-SUBDOMAIN>.workers.dev  <!-- Member 3: paste the real URL -->
+**Live demo:** https://unified-memory.rajat-chakraborty-xii.workers.dev
 
 ## How it works
 
@@ -34,11 +34,11 @@ TypeScript, Wrangler, `@cloudflare/workers-types`. No runtime dependencies.
 ## Connect any agent
 
 ```bash
-curl -X POST https://unified-memory.<YOUR-SUBDOMAIN>.workers.dev/api/chat \
+curl -X POST https://unified-memory.rajat-chakraborty-xii.workers.dev/api/chat \
   -H "content-type: application/json" \
   -d '{"agent":"my-agent","message":"I am vegetarian and I live in Kolkata"}'
 
-curl "https://unified-memory.<YOUR-SUBDOMAIN>.workers.dev/api/memories/search?q=what+should+I+eat"
+curl "https://unified-memory.rajat-chakraborty-xii.workers.dev/api/memories/search?q=what+should+I+eat"
 ```
 
 ## API
@@ -46,6 +46,7 @@ curl "https://unified-memory.<YOUR-SUBDOMAIN>.workers.dev/api/memories/search?q=
 | Method | Path | Notes |
 | --- | --- | --- |
 | POST | `/api/chat` | `{agent, message, history?, user_id?}` returns `{reply, recalled, saved, updated}` |
+| POST | `/api/council` | `{message, agents?, user_id?}` runs parallel council + judge; returns `{best, candidates, recalled, saved, updated}` |
 | GET | `/api/memories` | List the vault |
 | POST | `/api/memories` | Add a memory manually: `{fact, category?, source_agent?}` |
 | GET | `/api/memories/search?q=&k=` | Semantic search |

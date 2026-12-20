@@ -8,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "unified-memory-db",
-      "database_id": "<PASTE_D1_ID>"
+      "database_id": "48cca3a4-bf4b-4bf8-82a2-eb1e94d49d21"
     }
   ],
   "vectorize": [
