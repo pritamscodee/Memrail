@@ -113,6 +113,7 @@
 
         <div class="topbar-right">
           <input class="input top-search" id="globalSearch" type="search" placeholder="Search memories..." aria-label="Search memories" />
+          <button class="btn btn-sm btn-paper" id="qrBtn" type="button" title="Continue on phone">📱 Phone Sync</button>
           <button class="btn btn-sm" id="topSampleBtn" type="button">▶ Sample Flow</button>
           <button class="btn btn-sm btn-green" data-nav="memories" type="button">+ Memory</button>
         </div>
@@ -439,6 +440,32 @@
           </div>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- Phone Handoff QR Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-card">
+      <div class="window-bar is-yellow">
+        <div class="window-title">
+          <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+          <span id="qrTitle">Continue on Phone</span>
+        </div>
+        <button class="btn btn-sm btn-paper" id="qrCloseBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-weight:700;font-size:0.9rem">
+          Scan to monitor this live agent session &amp; Memory Vault on your phone.
+        </p>
+        <div class="qr-frame">
+          <img id="qrImg" alt="QR code to open this live session on your phone" width="210" height="210" />
+        </div>
+        <div class="tag tag-agent"><span class="live-dot"></span>LIVE 4S AUTO-SYNC ON PHONE</div>
+        <div style="display:flex;gap:8px;width:100%">
+          <input class="input" id="qrLinkInput" type="text" readonly aria-label="Session link" />
+          <button class="btn btn-sm" id="qrCopyBtn" type="button">Copy</button>
+        </div>
+      </div>
     </div>
   </div>
 

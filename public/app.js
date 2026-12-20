@@ -1,16 +1,21 @@
 (() => {
   function getUserId() {
     const key = "um_user_id";
+    const fromUrl = new URLSearchParams(window.location.search).get("session")?.trim();
+    if (fromUrl && /^[a-zA-Z0-9_-]{3,40}$/.test(fromUrl)) {
+      localStorage.setItem(key, fromUrl);
+      return { id: fromUrl, fromPhoneHandoff: true };
+    }
     let id = localStorage.getItem(key);
     if (!id) {
       const rand = (window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2)).slice(0, 8);
       id = `user-${rand}`;
       localStorage.setItem(key, id);
     }
-    return id;
+    return { id, fromPhoneHandoff: false };
   }
 
-  const USER_ID = getUserId();
+  const { id: USER_ID, fromPhoneHandoff: IS_HANDOFF } = getUserId();
 
   const state = {
     view: "home",
@@ -903,6 +908,52 @@
       showToast("Copy failed", true);
     }
   });
+
+  /* ==================== PHONE QR HANDOFF & LIVE SYNC ==================== */
+
+  const sessionUrl = `${origin}/?session=${encodeURIComponent(USER_ID)}`;
+  let liveSyncTimer = null;
+
+  function startLiveSync() {
+    if (liveSyncTimer) return;
+    liveSyncTimer = setInterval(() => {
+      if (!document.hidden && !state.editingId) loadVault();
+    }, 4000);
+  }
+
+  function openQrModal() {
+    $("qrLinkInput").value = sessionUrl;
+    $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(sessionUrl)}`;
+    $("qrModal").classList.add("is-open");
+    popIn($("qrModal").querySelector(".modal-card"));
+    startLiveSync();
+  }
+
+  function closeQrModal() {
+    $("qrModal").classList.remove("is-open");
+  }
+
+  $("qrBtn").addEventListener("click", openQrModal);
+  $("qrCloseBtn").addEventListener("click", closeQrModal);
+  $("qrModal").addEventListener("click", (e) => {
+    if (e.target === $("qrModal")) closeQrModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeQrModal();
+  });
+  $("qrCopyBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(sessionUrl);
+      showToast("Session link copied!");
+    } catch {
+      showToast("Copy failed", true);
+    }
+  });
+
+  if (IS_HANDOFF) {
+    startLiveSync();
+    showToast(`Synced to live session ${USER_ID} (auto-refreshing every 4s)`);
+  }
 
   $("sideUserLabel").textContent = USER_ID;
   $("sideAvatar").textContent = USER_ID.slice(-2).toUpperCase();
