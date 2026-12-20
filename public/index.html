@@ -124,20 +124,20 @@
         <section class="view is-active" id="view-home">
           <div class="view-head">
             <div>
-              <h1 class="view-title" id="greetingTitle">Good afternoon</h1>
-              <p class="view-sub">One shared long-term memory vault across every AI agent.</p>
+              <h1 class="view-title" id="greetingTitle">Afternoon, Rajat</h1>
+              <p class="view-sub">Shared long-term memory across every AI agent.</p>
             </div>
-            <span class="sticker sticker-green">● CLOUDFLARE EDGE LIVE</span>
+            <span class="sticker sticker-green">● LIVE</span>
           </div>
 
           <div class="banner-card">
             <div>
-              <h2>Tell Agent 1 a fact → Agent 2 already knows it.</h2>
-              <p>Run the automated 3-step judge demo (intro → Kolkata-to-Pune update → cross-agent recall).</p>
+              <h2>Tell Agent 1 → Agent 2 already knows.</h2>
+              <p>Run the 3-step live demo.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-paper" id="homeSampleBtn" type="button">▶ Try Sample Flow</button>
-              <button class="btn btn-blue" data-nav="graph" type="button">Open Memory Graph →</button>
+              <button class="btn btn-paper" id="homeSampleBtn" type="button">▶ Sample Flow</button>
+              <button class="btn btn-blue" data-nav="graph" type="button">Graph →</button>
             </div>
           </div>
 
@@ -210,12 +210,12 @@
         <section class="view" id="view-playground">
           <div class="view-head">
             <div>
-              <h1 class="view-title">Agent Playground</h1>
-              <p class="view-sub">Agent 1 and Agent 2 have separate chat histories — but share one live Memory Vault.</p>
+              <h1 class="view-title">Playground</h1>
+              <p class="view-sub">Separate chats. One shared vault.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" id="playSampleBtn" type="button">▶ Try Sample Flow</button>
-              <button class="btn btn-green" data-nav="graph" type="button">View in Graph →</button>
+              <button class="btn" id="playSampleBtn" type="button">▶ Sample Flow</button>
+              <button class="btn btn-green" data-nav="graph" type="button">Graph →</button>
             </div>
           </div>
 
@@ -297,40 +297,46 @@
 
         <!-- ==================== 3. COUNCIL ==================== -->
         <section class="view" id="view-council">
-          <div class="view-head">
-            <div>
-              <h1 class="view-title">Multi-Agent Council</h1>
-              <p class="view-sub">Parallel Workers AI fan-out (Architect, Pragmatist, Critic) + JSON-Mode Judge.</p>
+          <div class="council-shell">
+            <div class="council-hero">
+              <h1>
+                <span style="color:var(--pink)">✳</span>
+                <span>Council</span>
+              </h1>
             </div>
-            <span class="sticker sticker-pink">POST /API/COUNCIL</span>
-          </div>
 
-          <article class="window">
-            <div class="window-bar is-pink">
-              <div class="window-title">
-                <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
-                <span>Council Deliberation</span>
+            <form class="composer" id="councilForm">
+              <textarea
+                class="composer-input"
+                id="councilInput"
+                placeholder="Ask the council anything..."
+                rows="3"
+                required
+              ></textarea>
+              <div class="composer-bar">
+                <div class="composer-left">
+                  <span class="tag tag-cat">ARCHITECT</span>
+                  <span class="tag tag-agent">PRAGMATIST</span>
+                  <span class="tag" style="background:var(--pink)">CRITIC</span>
+                  <span class="tag tag-blue">+ JUDGE</span>
+                </div>
+                <div class="composer-right">
+                  <span class="composer-model">Llama 3.3 70B</span>
+                  <button class="btn btn-pink btn-sm" type="submit" id="councilBtn">⚡ Ask</button>
+                </div>
               </div>
-              <span class="tag">3 AGENTS + 1 JUDGE</span>
-            </div>
-            <div class="window-body">
-              <form class="council-form" id="councilForm">
-                <input class="input" id="councilInput" type="text" placeholder="Ask the council (e.g. Plan my weekend dinner & hangout based on what you know about me)..." required />
-                <button class="btn btn-pink" type="submit" id="councilBtn">⚡ Convene Council</button>
-              </form>
-              <div id="councilOutput" aria-live="polite">
-                <div class="empty-box">Ask a question above to run 3 agents in parallel using your Memory Vault and see the Judge's pick.</div>
-              </div>
-            </div>
-          </article>
+            </form>
+
+            <div id="councilOutput" aria-live="polite"></div>
+          </div>
         </section>
 
         <!-- ==================== 4. MEMORIES ==================== -->
         <section class="view" id="view-memories">
           <div class="view-head">
             <div>
-              <h1 class="view-title">Memory Vault</h1>
-              <p class="view-sub">Search, add, edit, and delete facts stored in D1 and indexed in Vectorize.</p>
+              <h1 class="view-title">Memories</h1>
+              <p class="view-sub">D1 + Vectorize vault.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-sm btn-paper" id="memRefreshBtn" type="button">↻ Refresh</button>
@@ -369,7 +375,7 @@
           <div class="view-head">
             <div>
               <h1 class="view-title">Memory Graph</h1>
-              <p class="view-sub">Interactive knowledge graph linking User → Categories → Facts &amp; Source Agents. Drag or click any node.</p>
+              <p class="view-sub">Drag or click any node.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <select class="input" id="graphFilterAgent" style="width:160px" aria-label="Filter graph by agent">
@@ -412,8 +418,8 @@
         <section class="view" id="view-api">
           <div class="view-head">
             <div>
-              <h1 class="view-title">API &amp; Connect Any Agent</h1>
-              <p class="view-sub">Plug any external bot, CLI, or agent framework into this shared vault with plain HTTP.</p>
+              <h1 class="view-title">API</h1>
+              <p class="view-sub">Connect any agent over HTTP.</p>
             </div>
             <button class="btn btn-sm" id="copyCurlBtn" type="button">Copy All Curl</button>
           </div>

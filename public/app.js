@@ -480,6 +480,13 @@
 
   /* ==================== COUNCIL ==================== */
 
+  $("councilInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      $("councilForm").requestSubmit();
+    }
+  });
+
   $("councilForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = $("councilBtn");
@@ -533,7 +540,7 @@
       showToast(err.message, true);
     } finally {
       btn.disabled = false;
-      btn.textContent = "⚡ Convene Council";
+      btn.textContent = "⚡ Ask";
     }
   });
 

@@ -885,15 +885,84 @@ body {
   border-bottom: 2px dashed rgba(17, 17, 17, 0.2);
 }
 
-/* ==================== COUNCIL VIEW ==================== */
-.council-form {
+/* ==================== COUNCIL VIEW (CLAUDE-STYLE COMPOSER) ==================== */
+.council-shell {
+  max-width: 780px;
+  margin: 28px auto 0;
   display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.council-hero {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.council-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.composer {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow 0.12s, transform 0.12s;
+}
+
+.composer:focus-within {
+  box-shadow: 8px 8px 0 var(--pink);
+  transform: translate(-1px, -1px);
+}
+
+.composer-input {
+  width: 100%;
+  min-height: 96px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 2px dashed rgba(17, 17, 17, 0.2);
+}
+
+.composer-left,
+.composer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
-.council-form .input {
-  flex: 1 1 280px;
+.composer-model {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  opacity: 0.75;
 }
 
 .council-winner {
