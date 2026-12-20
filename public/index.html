@@ -418,44 +418,24 @@
         <section class="view" id="view-api">
           <div class="view-head">
             <div>
-              <h1 class="view-title">API</h1>
-              <p class="view-sub">Connect any agent over HTTP.</p>
+              <h1 class="view-title">Connect Your Agent</h1>
+              <p class="view-sub">Any bot, script, or AI app shares the same Memory Vault in 3 calls.</p>
             </div>
-            <button class="btn btn-sm" id="copyCurlBtn" type="button">Copy All Curl</button>
           </div>
 
-          <div class="api-grid">
-            <article class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <strong>1. Chat &amp; Auto-Extract</strong>
-                <span class="tag tag-cat">POST /API/CHAT</span>
-              </div>
-              <pre class="code-block" id="curlChat"></pre>
-            </article>
+          <div class="connect-card">
+            <div class="connect-tabs" id="connectTabs" role="tablist">
+              <button class="connect-tab is-active" data-lang="curl" type="button">cURL</button>
+              <button class="connect-tab" data-lang="js" type="button">JavaScript</button>
+              <button class="connect-tab" data-lang="py" type="button">Python</button>
+            </div>
 
-            <article class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <strong>2. Semantic Search</strong>
-                <span class="tag tag-agent">GET /API/MEMORIES/SEARCH</span>
-              </div>
-              <pre class="code-block" id="curlSearch"></pre>
-            </article>
+            <div class="connect-steps" id="connectSteps"></div>
 
-            <article class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <strong>3. Multi-Agent Council</strong>
-                <span class="tag" style="background:var(--pink)">POST /API/COUNCIL</span>
-              </div>
-              <pre class="code-block" id="curlCouncil"></pre>
-            </article>
-
-            <article class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                <strong>4. Direct Vault CRUD</strong>
-                <span class="tag tag-blue">GET / POST / PUT / DELETE</span>
-              </div>
-              <pre class="code-block" id="curlCrud"></pre>
-            </article>
+            <div class="connect-foot">
+              <span id="connectEndpoint">● LIVE ENDPOINT</span>
+              <span>NO API KEY REQUIRED · OPEN REST API</span>
+            </div>
           </div>
         </section>
       </main>

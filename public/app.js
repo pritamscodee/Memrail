@@ -788,24 +788,105 @@
   /* ==================== API SNIPPETS & BOOT ==================== */
 
   const origin = window.location.origin;
-  const curlChat = `curl -X POST ${origin}/api/chat \\\n  -H "content-type: application/json" \\\n  -d '{"agent":"my-agent","message":"I am vegetarian and live in Pune"}'`;
-  const curlSearch = `curl "${origin}/api/memories/search?q=what+should+I+eat"`;
-  const curlCouncil = `curl -X POST ${origin}/api/council \\\n  -H "content-type: application/json" \\\n  -d '{"message":"What should I cook for dinner?"}'`;
-  const curlCrud = `curl "${origin}/api/memories"\ncurl -X POST ${origin}/api/memories -H "content-type: application/json" -d '{"fact":"User loves espresso"}'`;
+  const SNIPPETS = {
+    curl: [
+      {
+        title: "Chat & Auto-Learn",
+        sub: "POST /api/chat",
+        code: `curl -X POST ${origin}/api/chat -H "content-type: application/json" -d '{"agent":"my-agent","message":"I am vegetarian and live in Pune"}'`,
+      },
+      {
+        title: "Recall in Any Agent",
+        sub: "GET /api/memories/search",
+        code: `curl "${origin}/api/memories/search?q=what+should+I+eat"`,
+      },
+      {
+        title: "Ask the Council",
+        sub: "POST /api/council",
+        code: `curl -X POST ${origin}/api/council -H "content-type: application/json" -d '{"message":"What should I cook for dinner?"}'`,
+      },
+    ],
+    js: [
+      {
+        title: "Chat & Auto-Learn",
+        sub: "POST /api/chat",
+        code: `await fetch("${origin}/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ agent: "my-agent", message: "I live in Pune" }) }).then(r => r.json())`,
+      },
+      {
+        title: "Recall in Any Agent",
+        sub: "GET /api/memories/search",
+        code: `await fetch("${origin}/api/memories/search?q=where+do+I+live").then(r => r.json())`,
+      },
+      {
+        title: "Ask the Council",
+        sub: "POST /api/council",
+        code: `await fetch("${origin}/api/council", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ message: "Plan my dinner" }) }).then(r => r.json())`,
+      },
+    ],
+    py: [
+      {
+        title: "Chat & Auto-Learn",
+        sub: "POST /api/chat",
+        code: `requests.post("${origin}/api/chat", json={"agent": "my-agent", "message": "I live in Pune"}).json()`,
+      },
+      {
+        title: "Recall in Any Agent",
+        sub: "GET /api/memories/search",
+        code: `requests.get("${origin}/api/memories/search", params={"q": "where do I live"}).json()`,
+      },
+      {
+        title: "Ask the Council",
+        sub: "POST /api/council",
+        code: `requests.post("${origin}/api/council", json={"message": "Plan my dinner"}).json()`,
+      },
+    ],
+  };
 
-  $("curlChat").textContent = curlChat;
-  $("curlSearch").textContent = curlSearch;
-  $("curlCouncil").textContent = curlCouncil;
-  $("curlCrud").textContent = curlCrud;
+  function renderConnectSteps(lang = "curl") {
+    const steps = SNIPPETS[lang] || SNIPPETS.curl;
+    $("connectSteps").innerHTML = steps
+      .map(
+        (s, i) => `
+        <div class="step-row">
+          <div class="step-info">
+            <span class="step-num">${i + 1}</span>
+            <div>
+              <strong>${esc(s.title)}</strong>
+              <small>${esc(s.sub)}</small>
+            </div>
+          </div>
+          <div class="code-row">
+            <pre>${esc(s.code)}</pre>
+            <button class="btn btn-sm" data-copy-idx="${i}" data-copy-lang="${esc(lang)}" type="button">Copy</button>
+          </div>
+        </div>`,
+      )
+      .join("");
+  }
 
-  $("copyCurlBtn").addEventListener("click", async () => {
+  $("connectTabs").addEventListener("click", (e) => {
+    const tab = e.target.closest("button[data-lang]");
+    if (!tab) return;
+    $("connectTabs").querySelectorAll(".connect-tab").forEach((b) => b.classList.remove("is-active"));
+    tab.classList.add("is-active");
+    renderConnectSteps(tab.dataset.lang);
+  });
+
+  $("connectSteps").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-copy-idx]");
+    if (!btn) return;
+    const item = SNIPPETS[btn.dataset.copyLang]?.[Number(btn.dataset.copyIdx)];
+    if (!item) return;
     try {
-      await navigator.clipboard.writeText([curlChat, curlSearch, curlCouncil].join("\n\n"));
-      showToast("Copied curl snippets!");
+      await navigator.clipboard.writeText(item.code);
+      showToast(`Copied: ${item.title}`);
     } catch {
-      showToast("Copy failed — select manually.", true);
+      showToast("Copy failed", true);
     }
   });
+
+  $("connectEndpoint").textContent = `● LIVE: ${origin}`;
+  renderConnectSteps("curl");
 
   // Greeting by hour
   const hr = new Date().getHours();

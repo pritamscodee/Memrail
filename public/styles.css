@@ -1019,24 +1019,132 @@ body {
   font-size: 0.88rem;
 }
 
-/* ==================== API VIEW ==================== */
-.api-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+/* ==================== API VIEW (TABBED 1-2-3 CONNECT CARD) ==================== */
+.connect-card {
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  max-width: 980px;
 }
 
-.code-block {
-  margin: 0;
-  padding: 14px;
+.connect-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--bg);
+  border-bottom: var(--border);
+}
+
+.connect-tab {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-sm);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.connect-tab.is-active {
+  background: var(--yellow);
+  box-shadow: var(--shadow-sm);
+}
+
+.connect-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 2px dashed rgba(17, 17, 17, 0.2);
+}
+
+.step-row:last-child {
+  border-bottom: 0;
+}
+
+.step-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: var(--border-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.step-info strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.step-info small {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   background: var(--ink);
   color: var(--bg);
   border: var(--border-sm);
   border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.code-row pre {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   overflow-x: auto;
-  line-height: 1.5;
+  white-space: pre;
+  line-height: 1.45;
+}
+
+.connect-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--green);
+  border-top: var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .step-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .typing {
