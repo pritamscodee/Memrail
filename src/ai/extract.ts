@@ -182,10 +182,10 @@ export async function extractFacts(
         { role: "system", content: SYSTEM },
         {
           role: "user",
-          content: `EXISTING MEMORIES:\n${known}\nUSER MESSAGE: ${userMessage}`,
+          content: `EXISTING MEMORIES:\n${known}\nUSER MESSAGE: ${userMessage}\nReturn ONLY valid JSON matching {"facts": [...]}.`,
         },
       ],
-      { maxTokens: 900, temperature: 0, jsonSchema: FACT_SCHEMA },
+      { maxTokens: 900, temperature: 0 },
     );
   } catch (err) {
     console.error("extractFacts failed:", err);
