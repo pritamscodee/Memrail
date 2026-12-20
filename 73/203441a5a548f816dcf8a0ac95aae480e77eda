@@ -1,0 +1,21 @@
+src/index.ts
+  s_fa361a8835e7e9::t_8597649fdd97c9 89-130
+  s_fa361a8835e7e9::t_d2535ae14f89c1 3
+  s_fa361a8835e7e9::t_2bca87ec6013d6 185
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "73203441a5a548f816dcf8a0ac95aae480e77eda",
+  "prompts": {},
+  "sessions": {
+    "s_fa361a8835e7e9": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6db08f1effeFRss8cnm6LJSXy",
+        "model": "iceman-free"
+      },
+      "human_author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
