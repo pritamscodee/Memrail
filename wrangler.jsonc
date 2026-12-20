@@ -1,0 +1,17 @@
+{
+  "name": "unified-memory",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "unified-memory-db",
+      "database_id": "<PASTE_D1_ID>"
+    }
+  ],
+  "vectorize": [
+    { "binding": "VECTORIZE", "index_name": "memory-index" }
+  ]
+}
