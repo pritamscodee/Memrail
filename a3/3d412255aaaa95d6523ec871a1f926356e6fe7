@@ -1,0 +1,14 @@
+README.md
+  h_8dfeaef981cbe6 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a33d412255aaaa95d6523ec871a1f926356e6fe7",
+  "prompts": {},
+  "humans": {
+    "h_8dfeaef981cbe6": {
+      "author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
