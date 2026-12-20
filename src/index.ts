@@ -1,5 +1,6 @@
 import { extractFacts } from "./ai/extract";
 import { respondWithMemory } from "./ai/respond";
+import { runCouncil } from "./ai/council";
 import {
   addMemory,
   deleteMemory,
@@ -85,6 +86,48 @@ async function handleChat(req: Request, env: Env): Promise<Response> {
   return json(out);
 }
 
+/** POST /api/council — run multi-agent council, then learn from the message. */
+async function handleCouncil(req: Request, env: Env): Promise<Response> {
+  const body = await readJson<{ message?: string; agents?: string[]; user_id?: string }>(req);
+  if (!body || typeof body.message !== "string" || !body.message.trim()) {
+    return bad('Body must be JSON: {"message": "...", "agents"?: ["architect","pragmatist","critic"]}');
+  }
+  const message = body.message.trim().slice(0, 2000);
+  const userId = body.user_id || DEFAULT_USER;
+
+  const [recalled, known] = await Promise.all([
+    searchMemories(env, userId, message, 4),
+    listMemories(env, userId),
+  ]);
+
+  const [council, facts] = await Promise.all([
+    runCouncil(env, message, recalled, body.agents),
+    extractFacts(env, message, known.slice(0, 25)),
+  ]);
+
+  const saved: Memory[] = [];
+  const updated: { id: string; fact: string }[] = [];
+
+  for (const f of facts) {
+    try {
+      if (f.action === "update") {
+        const target = await findReplacementTarget(env, userId, f.replaces, f.fact);
+        if (target) {
+          const m = await updateMemory(env, target.id, f.fact, f.category);
+          if (m) updated.push({ id: m.id, fact: m.fact });
+          continue;
+        }
+      }
+      if (await isDuplicate(env, userId, f.fact)) continue;
+      saved.push(await addMemory(env, userId, f.fact, f.category, "council"));
+    } catch (err) {
+      console.error("saving fact failed:", f.fact, err);
+    }
+  }
+
+  return json({ ...council, recalled, saved, updated });
+}
+
 async function handleMemories(req: Request, env: Env, url: URL, parts: string[]): Promise<Response> {
   const userId = url.searchParams.get("user_id") || DEFAULT_USER;
   const sub = parts[2]; // /api/memories/<sub>
@@ -139,6 +182,7 @@ export default {
       try {
         if (parts[1] === "health") return json({ ok: true, time: new Date().toISOString() });
         if (parts[1] === "chat" && req.method === "POST") return await handleChat(req, env);
+        if (parts[1] === "council" && req.method === "POST") return await handleCouncil(req, env);
         if (parts[1] === "memories") return await handleMemories(req, env, url, parts);
         return bad("Not found", 404);
       } catch (err) {
