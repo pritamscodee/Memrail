@@ -64,6 +64,7 @@
   async function api(method, path, body) {
     const res = await fetch(path, {
       method,
+      cache: "no-store",
       headers: body ? { "content-type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
@@ -448,6 +449,15 @@
         ...(data.updated || []).map((m) => m.id),
       ]);
       if (data.recalled?.length) state.recallCount += data.recalled.length;
+      // Immediately reflect saved/updated facts in the Live Vault before re-fetching
+      for (const s of data.saved || []) {
+        if (!state.memories.some((m) => m.id === s.id)) state.memories.unshift(s);
+      }
+      for (const u of data.updated || []) {
+        const hit = state.memories.find((m) => m.id === u.id);
+        if (hit) hit.fact = u.fact;
+      }
+      syncAllViews();
       await loadVault();
       return data;
     } catch (err) {
@@ -558,6 +568,15 @@
       popIn($("councilWinnerCard"));
       state.recalledIds = new Set((data.recalled || []).map((m) => m.id));
       if (data.recalled?.length) state.recallCount += data.recalled.length;
+      // Immediately reflect saved/updated facts in the Live Vault before re-fetching
+      for (const s of data.saved || []) {
+        if (!state.memories.some((m) => m.id === s.id)) state.memories.unshift(s);
+      }
+      for (const u of data.updated || []) {
+        const hit = state.memories.find((m) => m.id === u.id);
+        if (hit) hit.fact = u.fact;
+      }
+      syncAllViews();
       await loadVault();
     } catch (err) {
       out.innerHTML = `<div class="empty-box">Council error: ${esc(err.message)}</div>`;
