@@ -98,6 +98,10 @@ Every AI agent starts from scratch. Tell one agent your preferences, location, o
 
 ## ⚙️ App Workflow (How It Works)
 
+<p align="center">
+  <img src="docs/workflow.jpg" alt="Unified Memory 4-Stage App Workflow Architecture" width="100%" />
+</p>
+
 ```mermaid
 flowchart LR
     U[User Message] --> W[Cloudflare Worker Router]
