@@ -13,7 +13,7 @@ export const CATEGORIES = [
   "general",
 ] as const;
 
-const MAX_FACTS = 5;
+const MAX_FACTS = 10;
 
 /** Workers AI JSON Mode schema. A top-level object is more reliable than a bare array. */
 const FACT_SCHEMA = {
@@ -41,8 +41,9 @@ const SYSTEM = `You maintain a long-term memory about the USER. From ONE user me
 Output JSON: {"facts": [{"fact": string, "category": string, "action": "new" | "update", "replaces_id": number?}]}
 
 WHAT TO SAVE
-- Durable facts the USER states about themselves: name, job, employer, studies, where they live, diet, likes/dislikes, skills, plans, goals, routines, and people in their life (family, partner, friends, pets).
-- One atomic fact per item. Split "I'm vegetarian and live in Kolkata" into two items.
+- Durable facts about the user: name, job, employer, studies, where they live, diet, likes/dislikes, hobbies, skills, projects, plans, goals, routines, and people in their life (family, partner, friends, pets).
+- Accept facts whether written in first person ("I am..."), second person ("You are Rajat... your gym routine"), or third person (pasted bios/summaries).
+- One atomic fact per item. Split long multi-fact paragraphs into separate atomic facts (up to 10).
 - Write each fact as a short third-person sentence that starts with "User", e.g. "User is vegetarian", "User's sister Ananya is a doctor in Delhi".
 
 WHAT TO SKIP (return {"facts": []})
@@ -175,7 +176,7 @@ export async function extractFacts(
           content: `EXISTING MEMORIES:\n${known}\nUSER MESSAGE: ${userMessage}`,
         },
       ],
-      { maxTokens: 500, temperature: 0, jsonSchema: FACT_SCHEMA },
+      { maxTokens: 900, temperature: 0, jsonSchema: FACT_SCHEMA },
     );
   } catch (err) {
     console.error("extractFacts failed:", err);
