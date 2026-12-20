@@ -104,47 +104,42 @@ Every AI agent starts from scratch. Tell one agent your preferences, location, o
 
 ```mermaid
 flowchart LR
-    U[User Message] --> W[Cloudflare Worker Router]
-    W --> E["Embed Query\n(bge-base-en-v1.5 · 768d)"]
-    E --> V["Semantic Recall\n(Vectorize + D1 Fallback)"]
-    V --> P1["Agent Reply\n(Llama 3.3 70B)"]
-    U --> P2["Parallel Fact Extractor\n(Llama 3.3 70B)"]
-    P2 --> D{"New or\nContradiction?"}
-    D -->|New Fact| S1["Insert into D1\n+ Upsert Vectorize"]
-    D -->|Contradiction| S2["Temporal Update in D1\ncurrently X (previously Y)"]
-    S1 --> A2["Instantly Recalled by\nAgent 2 & Council"]
-    S2 --> A2
+    A1["Agent 1\n(Read & Write)"] <-->|POST /api/chat| W
+    EX["Any External Agent\n(cURL / JS / Python)"] <-->|REST API| W
+    subgraph CF["Cloudflare Worker · Parallel Edge Engine"]
+        W["Router & Orchestrator"] <--> E["BGE-Base (768d)\nSemantic Recall"]
+        W <--> X["Llama 3.3 70B\nReply + Temporal Extract"]
+        E <--> V[("Shared Memory Vault\nD1 + Vectorize\ncurrently X (previously Y)")]
+        X <--> V
+    end
+    W <-->|POST /api/chat| A2["Agent 2\n(Read & Write)"]
+    W <-->|POST /api/council| C["Council + Judge\n(Architect · Pragmatist · Critic)"]
 ```
 
-### Request Lifecycle (`POST /api/chat` & `POST /api/council`)
+### Bidirectional Lifecycle (Works Vice-Versa Across Every Agent)
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User
-    participant UI as Neo-Brutalist Dashboard
-    participant Worker as Cloudflare Worker (src/index.ts)
-    participant AI as Workers AI (Llama 3.3 70B + BGE)
-    participant Store as D1 + Vectorize
+    participant A1 as Agent 1
+    participant Edge as Cloudflare Worker (AI + D1 + Vectorize)
+    participant A2 as Agent 2 / Council / External Agent
 
-    User->>UI: "I liked ice cream, now I prefer dark chocolate. Moved to Pune."
-    UI->>Worker: POST /api/chat { user_id, agent: "agent1", message }
-    Worker->>AI: Embed message (bge-base-en-v1.5, 768-dim)
-    Worker->>Store: Semantic search (Vectorize + recent D1 cosine)
-    par Parallel LLM Execution
-        Worker->>AI: respondWithMemory(agent1, recalled)
-    and
-        Worker->>AI: extractFacts(message, numbered existing memories)
-    end
-    Worker->>Store: Update contradicted rows in D1 + re-index Vectorize
-    Worker-->>UI: { reply, recalled, saved, updated }
-    UI-->>User: Live Vault + Memory Graph update immediately
+    User->>A1: "I liked ice cream, now I prefer dark chocolate. Moved to Pune."
+    A1->>Edge: POST /api/chat (embed + recall + parallel temporal extract)
+    Edge-->>A1: Updated in place: "currently Pune (previously Kolkata)" & "currently dark chocolate (previously ice cream)"
 
-    User->>UI: Ask Agent 2: "What do I like & where do I live?"
-    UI->>Worker: POST /api/chat { user_id, agent: "agent2", message }
-    Worker->>Store: Recall updated temporal memories
-    Worker->>AI: Agent 2 replies citing Agent 1's learned facts
-    Worker-->>UI: Cross-agent recall + highlighted memory pills
+    User->>A2: "What do I like & where do I live now vs before?"
+    A2->>Edge: Recall from shared vault (Vectorize + D1)
+    Edge-->>A2: Agent 2 replies citing Agent 1's facts
+
+    User->>A2: "My sister Ananya is a doctor in Delhi."
+    A2->>Edge: Extracts & saves new relationship fact (source: agent2)
+
+    User->>A1: "What does my sister do?"
+    A1->>Edge: Recall from shared vault
+    Edge-->>A1: Agent 1 immediately knows what Agent 2 learned (vice-versa!)
 ```
 
 ---
