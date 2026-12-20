@@ -88,7 +88,11 @@ USER MESSAGE: Thanks, you're the best assistant ever!
 
 EXISTING MEMORIES: (none yet)
 USER MESSAGE: My brother Arjun is studying medicine and we have a dog called Bruno.
-{"facts":[{"fact":"User's brother Arjun is studying medicine","category":"relationship","action":"new"},{"fact":"User has a dog called Bruno","category":"relationship","action":"new"}]}`;
+{"facts":[{"fact":"User's brother Arjun is studying medicine","category":"relationship","action":"new"},{"fact":"User has a dog called Bruno","category":"relationship","action":"new"}]}
+
+EXISTING MEMORIES: (none yet)
+USER MESSAGE: You are Sam, a CS student in Delhi with interests in robotics and chess, building a startup while keeping a daily running routine.
+{"facts":[{"fact":"User's name is Sam","category":"identity","action":"new"},{"fact":"User is a CS student","category":"education","action":"new"},{"fact":"User lives in Delhi","category":"location","action":"new"},{"fact":"User is interested in robotics and chess","category":"preference","action":"new"},{"fact":"User is building a startup","category":"work","action":"new"},{"fact":"User has a daily running routine","category":"schedule","action":"new"}]}`;
 
 /** Finds the first JSON array in a string, tolerating fences or chatter around it. */
 export function parseFactArray(raw: string): unknown[] {
