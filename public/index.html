@@ -207,22 +207,28 @@
           </div>
         </section>
 
-        <!-- ==================== 2. PLAYGROUND (3-COL) ==================== -->
+        <!-- ==================== 2. PLAYGROUND ==================== -->
         <section class="view" id="view-playground">
           <div class="view-head">
             <div>
               <h1 class="view-title">Playground</h1>
               <p class="view-sub">Separate chats. One shared vault.</p>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" id="playSampleBtn" type="button">▶ Sample Flow</button>
-              <button class="btn btn-green" data-nav="graph" type="button">Graph →</button>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <div class="switch-bar" id="playSwitchBar" role="tablist" aria-label="Switch playground panel">
+                <button class="switch-btn is-active" data-pane="agent1" type="button">Agent 1</button>
+                <button class="switch-btn" data-pane="vault" type="button">Live Vault</button>
+                <button class="switch-btn" data-pane="agent2" type="button">Agent 2</button>
+                <button class="switch-btn" data-pane="all" type="button">All 3</button>
+              </div>
+              <button class="btn btn-sm" id="playSampleBtn" type="button">▶ Sample Flow</button>
+              <button class="btn btn-sm btn-green" data-nav="graph" type="button">Graph →</button>
             </div>
           </div>
 
-          <div class="workspace-3col">
+          <div class="workspace-3col is-single" id="playWorkspace">
             <!-- Agent 1 -->
-            <article class="window">
+            <article class="window" data-pane-card="agent1">
               <div class="window-bar is-yellow">
                 <div class="window-title">
                   <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
@@ -247,7 +253,7 @@
             </article>
 
             <!-- Live Vault -->
-            <article class="window">
+            <article class="window is-hidden" data-pane-card="vault">
               <div class="window-bar is-green">
                 <div class="window-title">
                   <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
@@ -270,7 +276,7 @@
             </article>
 
             <!-- Agent 2 -->
-            <article class="window">
+            <article class="window is-hidden" data-pane-card="agent2">
               <div class="window-bar is-blue">
                 <div class="window-title">
                   <span class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>

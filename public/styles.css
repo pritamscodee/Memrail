@@ -598,12 +598,65 @@ body {
   gap: 10px;
 }
 
-/* ==================== PLAYGROUND (3-COL) ==================== */
+/* ==================== PLAYGROUND (SWITCHABLE + 3-COL) ==================== */
+.switch-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+
+.switch-btn {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.12s;
+}
+
+.switch-btn:hover {
+  background: var(--bg);
+}
+
+.switch-btn.is-active {
+  background: var(--yellow);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.switch-btn[data-pane="vault"].is-active { background: var(--green); }
+.switch-btn[data-pane="agent2"].is-active { background: var(--blue); }
+.switch-btn[data-pane="all"].is-active { background: var(--pink); }
+
 .workspace-3col {
   display: grid;
-  grid-template-columns: 1fr 1.05fr 1fr;
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   align-items: start;
+}
+
+.workspace-3col.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.workspace-3col.is-single .window.is-hidden {
+  display: none;
+}
+
+.workspace-3col.is-single .chat-log,
+.workspace-3col.is-single .vault-scroll {
+  height: 500px;
 }
 
 .chat-log {

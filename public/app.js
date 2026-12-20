@@ -485,12 +485,42 @@
     pill.addEventListener("click", () => sendChat(pill.dataset.agent, pill.dataset.msg));
   });
 
+  /* ==================== PLAYGROUND SWITCH BAR ==================== */
+
+  function setPlayPane(pane) {
+    const ws = $("playWorkspace");
+    const bar = $("playSwitchBar");
+    if (!ws || !bar) return;
+
+    bar.querySelectorAll(".switch-btn").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.pane === pane);
+    });
+
+    if (pane === "all") {
+      ws.classList.remove("is-single");
+      ws.querySelectorAll("[data-pane-card]").forEach((c) => c.classList.remove("is-hidden"));
+    } else {
+      ws.classList.add("is-single");
+      ws.querySelectorAll("[data-pane-card]").forEach((c) => {
+        const match = c.dataset.paneCard === pane;
+        c.classList.toggle("is-hidden", !match);
+        if (match) popIn(c);
+      });
+    }
+  }
+
+  $("playSwitchBar").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-pane]");
+    if (btn) setPlayPane(btn.dataset.pane);
+  });
+
   /* ==================== SAMPLE FLOW ==================== */
 
   async function runSampleFlow() {
     if (state.sampleRunning) return;
     state.sampleRunning = true;
     setView("playground");
+    setPlayPane("agent1");
     const btns = [$("topSampleBtn"), $("homeSampleBtn"), $("playSampleBtn")];
     btns.forEach((b) => { if (b) { b.disabled = true; b.textContent = "⏳ Running..."; } });
 
@@ -499,9 +529,10 @@
       await sendChat("agent1", "Hi! I'm Rajat, I'm vegetarian and I live in Kolkata.");
       showToast("Step 2/3: Moving to Pune (contradiction update)...");
       await sendChat("agent1", "Actually, I just moved to Pune last week!");
-      showToast("Step 3/3: Asking Agent 2 — cross-agent recall!");
+      showToast("Step 3/3: Switching to Agent 2 — cross-agent recall!");
+      setPlayPane("agent2");
       await sendChat("agent2", "What should I eat for dinner tonight?");
-      showToast("Done! Open Graph in the sidebar to see the live memory graph.");
+      showToast("Done! Switch to Live Vault or Graph to inspect.");
     } finally {
       state.sampleRunning = false;
       btns.forEach((b) => { if (b) { b.disabled = false; b.textContent = "▶ Try Sample Flow"; } });
